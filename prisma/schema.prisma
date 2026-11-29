@@ -13,7 +13,7 @@ model WithdrawalReason {
   order     Int
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
-  user      User[]
+  users      User[]
 
   @@map("withdrawal_reasons")
 }
@@ -125,8 +125,33 @@ model Domain {
   verticalAxis Axis @relation("VerticalAxis", fields: [verticalAxisId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   horizontalAxis Axis @relation("HorizontalAxis", fields: [horizontalAxisId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   name String @db.VarChar(20)
+  items  Item[] @relation("Domain")
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
 
   @@map("domains")
+}
+
+model ItemCategory {
+  id           String   @id @default(cuid())
+  name String @db.VarChar(10)
+  description String?  @db.Text
+  items  Item[] @relation("ItemCategory")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  @@map("item_categories")
+}
+
+model Item {
+  id           String   @id @default(cuid())
+  name String @db.VarChar(20)
+  domainId String @map("domain_id")
+  itemCategoryId  String @map("item_category_id")
+  domain  Domain  @relation("Domain", fields: [domainId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  itemCategory  ItemCategory  @relation("ItemCategory", fields: [itemCategoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  @@map("items")
 }
