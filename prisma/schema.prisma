@@ -31,6 +31,7 @@ model User {
   image                  String?
   accounts               Account?
   sessions               Session[]
+  items                 Item[]  @relation("User")
   classificationSchemes  ClassificationScheme[]
   withdrawalReason       WithdrawalReason? @relation(fields: [withdrawalReasonId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
@@ -146,8 +147,10 @@ model ItemCategory {
 model Item {
   id           String   @id @default(cuid())
   name String @db.VarChar(20)
+  userId  String  @map("user_id")
   domainId String @map("domain_id")
   itemCategoryId  String @map("item_category_id")
+  user  User  @relation("User", fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   domain  Domain  @relation("Domain", fields: [domainId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   itemCategory  ItemCategory  @relation("ItemCategory", fields: [itemCategoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
