@@ -3,7 +3,7 @@ import GithubProvider from "next-auth/providers/github"
 import { PrismaAdapter } from "@next-auth/prisma-adapter"
 import prisma from "../../lib/prisma"
 
-export const authOptions: NextAuthOptions = {
+export const nextAuthOptions: NextAuthOptions = {
   debug: false,
   providers: [
     GithubProvider({
