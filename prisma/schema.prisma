@@ -99,8 +99,6 @@ model Axis {
   classificationScheme  ClassificationScheme @relation(fields: [classificationSchemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   name  String  @db.VarChar(10)
   axisOptions AxisOption[]
-  verticalAxisDomain  Domain[]  @relation("VerticalAxis")  
-  horizontalAxisDomain  Domain[]  @relation("HorizontalAxis")  
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
 
@@ -113,6 +111,8 @@ model AxisOption {
   axis  Axis @relation(fields: [axisId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   name  String  @db.VarChar(10)
   isPositive  Boolean
+  verticalAxisOptionDomain  Domain[]  @relation("VerticalAxisOption")  
+  horizontalAxisOptionDomain  Domain[]  @relation("HorizontalAxisOption")  
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
 
@@ -121,10 +121,10 @@ model AxisOption {
 
 model Domain {
   id           String   @id @default(cuid())
-  verticalAxisId String  @map("vertical_axis_id")
-  horizontalAxisId String  @map("horizontal_axis_id")
-  verticalAxis Axis @relation("VerticalAxis", fields: [verticalAxisId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  horizontalAxis Axis @relation("HorizontalAxis", fields: [horizontalAxisId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  verticalAxisOptionId String  @map("vertical_axis_option_id")
+  horizontalAxisOptionId String  @map("horizontal_axis_option_id")
+  verticalAxisOption AxisOption @relation("VerticalAxisOption", fields: [verticalAxisOptionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  horizontalAxisOption AxisOption @relation("HorizontalAxisOption", fields: [horizontalAxisOptionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   name String @db.VarChar(20)
   items  Item[] @relation("Domain")
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
