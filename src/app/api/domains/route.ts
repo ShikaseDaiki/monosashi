@@ -6,17 +6,17 @@ export async function GET(
 ) {
     const { searchParams } = new URL(request.url);
     const userId = searchParams.get('userId') ?? '';
-    console.log(userId)
     try {
-        const items = await prisma.item.findMany({
-            where: {
-                userId: userId,
-            },
+        const domains = await prisma.domain.findMany({
             include: {
-                domain: true,
-            }
+                items: {
+                    where: {
+                        userId: userId,
+                    }
+                }
+            },
         })
-        return NextResponse.json(items)
+        return NextResponse.json(domains)
     } catch (error) {
         return NextResponse.json({ error: "データの取得に失敗しました" }, { status: 500 })
     }
