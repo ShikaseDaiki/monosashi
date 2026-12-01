@@ -133,6 +133,16 @@ model Domain {
   @@map("domains")
 }
 
+model Room {
+  id           String   @id @default(cuid())
+  name String @db.VarChar(20)
+  items  Item[] @relation("Room")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  @@map("rooms")
+}
+
 model ItemCategory {
   id           String   @id @default(cuid())
   name String @db.VarChar(10)
@@ -150,9 +160,11 @@ model Item {
   userId  String  @map("user_id")
   domainId String @map("domain_id")
   itemCategoryId  String @map("item_category_id")
+  roomId  String? @map("room_id")
   user  User  @relation("User", fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   domain  Domain  @relation("Domain", fields: [domainId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   itemCategory  ItemCategory  @relation("ItemCategory", fields: [itemCategoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  room  Room?  @relation("Room", fields: [roomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
 
