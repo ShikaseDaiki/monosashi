@@ -13,7 +13,9 @@ export async function GET(
                     where: {
                         userId: userId,
                     }
-                }
+                },
+                verticalAxisOption: true,
+                horizontalAxisOption: true,
             },
         })
         return NextResponse.json(domains)

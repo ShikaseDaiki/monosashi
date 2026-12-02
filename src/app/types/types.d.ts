@@ -1,8 +1,16 @@
+type AxisOption = {
+  id: string
+  name: string
+  isPositive: boolean
+}
+
 type Domain = {
   id: string
   name: string
   verticalAxisOptionId: string
   horizontalAxisOptionId: string
+  verticalAxisOption: AxisOption
+  horizontalAxisOption: AxisOption
   items: Item[]
   createdAt: string
   updatedAt: string
