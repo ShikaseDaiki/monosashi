@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "../lib/prisma";
 
-export async function POST(request: Request, response: Response) {
+export async function POST(request: Request) {
   try {
     const { name, userId, domainId, itemCategoryId } = await request.json();
     const item = await prisma.item.create({
