@@ -1,0 +1,89 @@
+"use client";
+import { useSession } from "next-auth/react";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+const page = () => {
+  const [domains, setDomains] = useState([]);
+  const [itemCategories, setItemCategories] = useState([]);
+
+  const { data: session } = useSession();
+  const user = session?.user;
+
+  const router = useRouter();
+
+  useEffect(() => {
+    const fetchOptions = async () => {
+      const [domains, itemCategories] = await Promise.all([
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/domains`),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/item_categories`),
+      ]);
+      const [domainData, itemCategoryData] = await Promise.all([
+        domains.json(),
+        itemCategories.json(),
+      ]);
+
+      setDomains(domainData);
+      setItemCategories(itemCategoryData);
+    };
+
+    fetchOptions();
+  }, []);
+  const createItem = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    try {
+      const createItemResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/items`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.get("name"),
+            userId: user?.id as string,
+            domainId: formData.get("domain") as string,
+            itemCategoryId: formData.get("itemCategory") as string,
+          }),
+        },
+      );
+      if (createItemResponse.ok) {
+        router.push("/");
+      }
+    } catch (error) {
+      alert(error);
+    }
+  };
+  return (
+    <>
+      <div>アイテム作成画面</div>
+      <form onSubmit={createItem}>
+        <input type="text" name="name" placeholder="アイテム名" required />
+        <select name="domain" required defaultValue="">
+          <option value="" disabled>
+            --- 選択してください ---
+          </option>
+          {domains.map((domain: Domain) => (
+            <option key={domain.id} value={domain.id}>
+              {domain.name}
+            </option>
+          ))}
+        </select>
+        <select name="itemCategory" required defaultValue="">
+          <option value="" disabled>
+            --- 選択してください ---
+          </option>
+          {itemCategories.map((itemCategory: ItemCategory) => (
+            <option key={itemCategory.id} value={itemCategory.id}>
+              {itemCategory.name}
+            </option>
+          ))}
+        </select>
+        <button type="submit">登録</button>
+      </form>
+    </>
+  );
+};
+
+export default page;
