@@ -1,6 +1,7 @@
 "use client";
 import { useSession } from "next-auth/react";
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const page = () => {
   const [domains, setDomains] = useState([]);
@@ -8,6 +9,8 @@ const page = () => {
 
   const { data: session } = useSession();
   const user = session?.user;
+
+  const router = useRouter();
 
   useEffect(() => {
     const fetchOptions = async () => {
@@ -27,6 +30,7 @@ const page = () => {
     fetchOptions();
   }, []);
   const createItem = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
     const formData = new FormData(e.currentTarget);
     try {
       const createItemResponse = await fetch(
@@ -44,8 +48,11 @@ const page = () => {
           }),
         },
       );
+      if (createItemResponse.ok) {
+        router.push("/");
+      }
     } catch (error) {
-      console.error(error);
+      alert(error);
     }
   };
   return (
