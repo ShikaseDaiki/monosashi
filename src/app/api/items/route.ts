@@ -15,7 +15,7 @@ export async function POST(request: Request, response: Response) {
     return NextResponse.json(item);
   } catch (error) {
     return NextResponse.json(
-      { error: "データの取得に失敗しました" },
+      { error: "データの登録に失敗しました" },
       { status: 500 },
     );
   }
