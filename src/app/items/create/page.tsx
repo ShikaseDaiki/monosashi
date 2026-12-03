@@ -53,14 +53,20 @@ const page = () => {
       <div>アイテム作成画面</div>
       <form onSubmit={createItem}>
         <input type="text" name="name" placeholder="アイテム名" required />
-        <select name="domain" required>
+        <select name="domain" required defaultValue="">
+          <option value="" disabled>
+            --- 選択してください ---
+          </option>
           {domains.map((domain: Domain) => (
             <option key={domain.id} value={domain.id}>
               {domain.name}
             </option>
           ))}
         </select>
-        <select name="itemCategory" required>
+        <select name="itemCategory" required defaultValue="">
+          <option value="" disabled>
+            --- 選択してください ---
+          </option>
           {itemCategories.map((itemCategory: ItemCategory) => (
             <option key={itemCategory.id} value={itemCategory.id}>
               {itemCategory.name}
