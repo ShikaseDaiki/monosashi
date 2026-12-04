@@ -1,7 +1,8 @@
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "../api/auth/[...nextauth]/options";
+import Item from "./Item";
 
-export default async function Items() {
+export default async function Domains() {
   const session = await getServerSession(nextAuthOptions);
   const user = session?.user;
   const response = await fetch(
@@ -32,7 +33,7 @@ export default async function Items() {
                 <h2 className="text-center">{domain.name}</h2>
                 <div className="flex gap-2">
                   {domain.items.map((item: Item) => (
-                    <span key={item.id}>{item.name}</span>
+                    <Item key={item.id} item={item} />
                   ))}
                 </div>
               </div>

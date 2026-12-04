@@ -1,14 +1,12 @@
 import { Suspense } from "react";
-import Items from "./components/Items";
+import Domains from "./components/Domains";
 
 export default async function Home() {
   return (
     <div>
-      <main>
-        メインページ
-      </main>
+      <main>メインページ</main>
       <Suspense fallback={<div>Loading...</div>}>
-        <Items />
+        <Domains />
       </Suspense>
     </div>
   );
