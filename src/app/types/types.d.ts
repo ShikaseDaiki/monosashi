@@ -32,3 +32,7 @@ type ItemCategory = {
   createdAt: string;
   updatedAt: string;
 };
+
+type ItemPageParams = {
+  params: Promise<{ id: string }>;
+};
