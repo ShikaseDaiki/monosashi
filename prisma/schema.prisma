@@ -147,7 +147,7 @@ model ItemCategory {
   id           String   @id @default(cuid())
   name String @db.VarChar(10)
   description String?  @db.Text
-  order Int?
+  order Int
   items  Item[] @relation("ItemCategory")
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
