@@ -2,10 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "../../lib/prisma";
 import { notFound } from "next/navigation";
 
-export async function GET(
-  request: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(request: Request, { params }: ItemPageParams) {
   const { id } = await params;
   const { searchParams } = new URL(request.url);
   const userId = searchParams.get("userId") ?? "";

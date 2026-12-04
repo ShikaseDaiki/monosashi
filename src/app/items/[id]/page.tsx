@@ -1,7 +1,7 @@
 import { ItemDetail } from "@/app/components/ItemDetail";
 import React, { Suspense } from "react";
 
-const page = async ({ params }: ItemPageProps) => {
+const page = async ({ params }: ItemPageParams) => {
   return (
     <div>
       <h2>アイテム詳細ページ</h2>

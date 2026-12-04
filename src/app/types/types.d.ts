@@ -33,6 +33,6 @@ type ItemCategory = {
   updatedAt: string;
 };
 
-type ItemPageProps = {
+type ItemPageParams = {
   params: Promise<{ id: string }>;
 };

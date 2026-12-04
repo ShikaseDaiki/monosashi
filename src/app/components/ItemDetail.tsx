@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import React from "react";
 import { nextAuthOptions } from "../api/auth/[...nextauth]/options";
 
-export const ItemDetail = async (props: ItemPageProps) => {
+export const ItemDetail = async (props: ItemPageParams) => {
   const { id } = await props.params;
   const session = await getServerSession(nextAuthOptions);
   const user = session?.user;
