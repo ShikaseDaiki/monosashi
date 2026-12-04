@@ -10,7 +10,6 @@ export const ItemDetail = async (props: ItemPageProps) => {
     `${process.env.NEXT_PUBLIC_API_URL}/items/${id}?userId=${user?.id}`,
   );
   const item = await response.json();
-  console.log(item);
   return (
     <div>
       <p>アイテム名: {item.name}</p>
