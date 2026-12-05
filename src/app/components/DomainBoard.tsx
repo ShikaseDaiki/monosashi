@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { nextAuthOptions } from "../api/auth/[...nextauth]/options";
-import DomainQuadrant from "./DomainQuadrant";
+import DomainGrid from "./DomainGrid";
 
 export default async function DomainBoard() {
   const session = await getServerSession(nextAuthOptions);
@@ -12,11 +12,7 @@ export default async function DomainBoard() {
 
   return (
     <div className="flex justify-center">
-      <div className="grid grid-cols-2 grid-rows-2 w-4/5">
-        {domains.map((domain: Domain) => (
-          <DomainQuadrant key={domain.id} domain={domain} />
-        ))}
-      </div>
+      <DomainGrid domains={domains} />
     </div>
   );
 }
