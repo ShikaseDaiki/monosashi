@@ -12,7 +12,7 @@ export default async function DomainBoard() {
 
   return (
     <div className="flex justify-center">
-      <DomainGrid domains={domains} />
+      <DomainGrid domains={domains} userId={user?.id} />
     </div>
   );
 }
