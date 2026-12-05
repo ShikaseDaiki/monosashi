@@ -28,3 +28,24 @@ export async function GET(request: Request, { params }: ItemPageParams) {
     );
   }
 }
+
+export async function PATCH(request: Request, { params }: ItemPageParams) {
+  const { id } = await params;
+  const { searchParams } = new URL(request.url);
+  const userId = searchParams.get("userId") ?? "";
+  const { domainId } = await request.json();
+  try {
+    const item = await prisma.item.update({
+      where: { id: id, userId: userId },
+      data: {
+        domainId: domainId,
+      },
+    });
+    return NextResponse.json(item);
+  } catch (error) {
+    return NextResponse.json(
+      { error: "データの更新に失敗しました。" },
+      { status: 500 },
+    );
+  }
+}
