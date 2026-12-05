@@ -1,11 +1,11 @@
 "use client";
 
 import {
-  closestCenter,
   DndContext,
   DragEndEvent,
   KeyboardSensor,
   PointerSensor,
+  pointerWithin,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
@@ -88,11 +88,11 @@ export default function DomainGrid({
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCenter}
-      onDragEnd={handleDragEnd}
+      collisionDetection={pointerWithin}
+      onDragOver={handleDragEnd}
     >
       <div className="grid grid-cols-2 grid-rows-2 w-4/5">
-        {domains.map((domain: Domain) => (
+        {domainList.map((domain: Domain) => (
           <DomainQuadrant key={domain.id} domain={domain} />
         ))}
       </div>
