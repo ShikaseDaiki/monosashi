@@ -2,7 +2,7 @@
 
 import { useDroppable } from "@dnd-kit/core";
 import Item from "./Item";
-import { SortableContext, useSortable } from "@dnd-kit/sortable";
+import { SortableContext } from "@dnd-kit/sortable";
 
 export default function DomainQuadrant({ domain }: { domain: Domain }) {
   const { setNodeRef } = useDroppable({
