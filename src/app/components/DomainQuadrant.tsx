@@ -43,7 +43,7 @@ export default function DomainQuadrant({
               <button
                 type="button"
                 onClick={deleteItems}
-                className="justify-self-end"
+                className="justify-self-end hover:cursor-pointer"
               >
                 <FaRegTrashAlt />
               </button>

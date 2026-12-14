@@ -85,36 +85,42 @@ export default function DomainGrid({
     if (!response.ok) setDomainList(previous);
   };
 
-  const deleteItems = async () => {
-    const previous = domainList;
-    setDomainList((current) =>
-      current.map((domain) => {
-        if (
-          domain.verticalAxisOption.isPositive &&
-          domain.horizontalAxisOption.isPositive
-        ) {
-          return {
-            ...domain,
-          };
-        }
-        return domain;
-      }),
+  const deleteItems = async (domain: Domain) => {
+    const result = window.confirm(
+      `${domain.name}のアイテムを全て削除しますか？`,
     );
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/items?userId=${userId}`,
-      {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      },
-    );
-    if (!response.ok) setDomainList(previous);
-    const domainsResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/domains?userId=${userId}`,
-    );
-    if (!domainsResponse.ok) return;
-    const domains: Domain[] = await domainsResponse.json();
-    setDomainList(domains);
+    if (!result) return;
+    else {
+      const previous = domainList;
+      setDomainList((current) =>
+        current.map((domain) => {
+          if (
+            domain.verticalAxisOption.isPositive &&
+            domain.horizontalAxisOption.isPositive
+          ) {
+            return {
+              ...domain,
+            };
+          }
+          return domain;
+        }),
+      );
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/items?userId=${userId}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        },
+      );
+      if (!response.ok) setDomainList(previous);
+      const domainsResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/domains?userId=${userId}`,
+      );
+      if (!domainsResponse.ok) return;
+      const domains: Domain[] = await domainsResponse.json();
+      setDomainList(domains);
+    }
   };
 
   return (
@@ -128,7 +134,7 @@ export default function DomainGrid({
           <DomainQuadrant
             key={domain.id}
             domain={domain}
-            deleteItems={deleteItems}
+            deleteItems={() => deleteItems(domain)}
           />
         ))}
       </div>
