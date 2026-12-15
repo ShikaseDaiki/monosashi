@@ -9,7 +9,7 @@ const menuItems = [
 
 export default function SideMenu() {
   return (
-    <aside className="w-48 shrink-0 border-r border-slate-200 bg-slate-50">
+    <aside className="w-48 shrink-0 border-r border-slate-200 bg-slate-50 min-h-screen">
       <nav className="flex flex-col gap-1 p-3">
         {menuItems.map((item) => (
           <Link
