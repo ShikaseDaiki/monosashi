@@ -7,10 +7,10 @@ import { FaRegTrashAlt } from "react-icons/fa";
 
 export default function DomainQuadrant({
   domain,
-  deleteItems,
+  setIsOpenDeleteItemsModal,
 }: {
   domain: Domain;
-  deleteItems: () => void;
+  setIsOpenDeleteItemsModal: (isOpen: boolean) => void;
 }) {
   const { setNodeRef } = useDroppable({
     id: `domain:${domain.id}`,
@@ -42,7 +42,7 @@ export default function DomainQuadrant({
             {isDeleteArea && domain.items.length > 0 && (
               <button
                 type="button"
-                onClick={deleteItems}
+                onClick={() => setIsOpenDeleteItemsModal(true)}
                 className="justify-self-end hover:cursor-pointer"
               >
                 <FaRegTrashAlt />
