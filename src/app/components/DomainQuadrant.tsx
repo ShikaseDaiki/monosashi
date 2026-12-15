@@ -3,8 +3,15 @@
 import { useDroppable } from "@dnd-kit/core";
 import Item from "./Item";
 import { SortableContext } from "@dnd-kit/sortable";
+import { FaRegTrashAlt } from "react-icons/fa";
 
-export default function DomainQuadrant({ domain }: { domain: Domain }) {
+export default function DomainQuadrant({
+  domain,
+  setIsOpenDeleteItemsModal,
+}: {
+  domain: Domain;
+  setIsOpenDeleteItemsModal: (isOpen: boolean) => void;
+}) {
   const { setNodeRef } = useDroppable({
     id: `domain:${domain.id}`,
   });
@@ -16,6 +23,9 @@ export default function DomainQuadrant({ domain }: { domain: Domain }) {
       gridColumn: column,
     };
   };
+  const isDeleteArea =
+    getDomainPosition(domain).gridRow === 2 &&
+    getDomainPosition(domain).gridColumn === 1;
 
   return (
     <section
@@ -26,7 +36,19 @@ export default function DomainQuadrant({ domain }: { domain: Domain }) {
     >
       <SortableContext items={domain.items}>
         <div key={domain.id}>
-          <h2 className="text-center">{domain.name}</h2>
+          <div className="grid grid-cols-3 items-center">
+            <div></div>
+            <h2 className="text-center">{domain.name}</h2>
+            {isDeleteArea && domain.items.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsOpenDeleteItemsModal(true)}
+                className="justify-self-end hover:cursor-pointer"
+              >
+                <FaRegTrashAlt />
+              </button>
+            )}
+          </div>
           <div className="flex gap-2">
             {domain.items.map((item: Item) => (
               <Item key={item.id} item={item} />

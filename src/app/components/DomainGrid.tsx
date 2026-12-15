@@ -12,6 +12,7 @@ import {
 import DomainQuadrant from "./DomainQuadrant";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useState } from "react";
+import { DeleteComfirmModal } from "./DeleteComfirmModal";
 
 export default function DomainGrid({
   domains,
@@ -21,6 +22,8 @@ export default function DomainGrid({
   userId: string;
 }) {
   const [domainList, setDomainList] = useState<Domain[]>(domains);
+  const [isOpenDeleteItemsModal, setIsOpenDeleteItemsModal] =
+    useState<boolean>(false);
 
   // センサー（どのような入力でドラッグを開始するか）の設定
   // ここではポインター（マウスやタッチ）とキーボード操作を有効にしている
@@ -85,15 +88,58 @@ export default function DomainGrid({
     if (!response.ok) setDomainList(previous);
   };
 
+  const deleteItems = async () => {
+    const previous = domainList;
+    setDomainList((current) =>
+      current.map((domain) => {
+        if (
+          domain.verticalAxisOption.isPositive &&
+          domain.horizontalAxisOption.isPositive
+        ) {
+          return {
+            ...domain,
+          };
+        }
+        return domain;
+      }),
+    );
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/items?userId=${userId}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      },
+    );
+    if (!response.ok) setDomainList(previous);
+    const domainsResponse = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/domains?userId=${userId}`,
+    );
+    if (!domainsResponse.ok) return;
+    const domains: Domain[] = await domainsResponse.json();
+    setDomainList(domains);
+    setIsOpenDeleteItemsModal(false);
+  };
+
   return (
     <DndContext
       sensors={sensors}
       collisionDetection={pointerWithin}
       onDragOver={handleDragEnd}
     >
+      {isOpenDeleteItemsModal && (
+        <DeleteComfirmModal
+          setIsOpenDeleteItemsModal={setIsOpenDeleteItemsModal}
+          deleteItems={deleteItems}
+        />
+      )}
       <div className="grid grid-cols-2 grid-rows-2 w-4/5">
         {domainList.map((domain: Domain) => (
-          <DomainQuadrant key={domain.id} domain={domain} />
+          <DomainQuadrant
+            key={domain.id}
+            domain={domain}
+            setIsOpenDeleteItemsModal={setIsOpenDeleteItemsModal}
+          />
         ))}
       </div>
     </DndContext>
