@@ -1,7 +1,7 @@
 import { ItemDetail } from "@/app/components/ItemDetail";
 import React, { Suspense } from "react";
 
-const page = async ({ params }: ItemPageParams) => {
+export default function ItemDetailPage({ params }: ItemPageParams) {
   return (
     <div>
       <h2>アイテム詳細ページ</h2>
@@ -10,6 +10,4 @@ const page = async ({ params }: ItemPageParams) => {
       </Suspense>
     </div>
   );
-};
-
-export default page;
+}

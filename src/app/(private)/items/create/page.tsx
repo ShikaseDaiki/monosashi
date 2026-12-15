@@ -3,7 +3,7 @@ import { useSession } from "next-auth/react";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const page = () => {
+export default function ItemCreatePage() {
   const [domains, setDomains] = useState([]);
   const [itemCategories, setItemCategories] = useState([]);
 
@@ -84,6 +84,4 @@ const page = () => {
       </form>
     </>
   );
-};
-
-export default page;
+}

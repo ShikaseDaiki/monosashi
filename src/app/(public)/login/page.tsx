@@ -3,7 +3,7 @@
 import { getProviders, signIn } from "next-auth/react";
 import { useEffect, useState } from "react";
 
-const page = () => {
+export default function LoginPage() {
   const [providers, setProviders] = useState<any>(null);
 
   useEffect(() => {
@@ -52,6 +52,4 @@ const page = () => {
       </div>
     </div>
   );
-};
-
-export default page;
+}
