@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
-import "../globals.css";
-import SideMenu from "../components/SideMenu";
+import { Suspense } from "react";
+import AuthenticatedLayout from "./authenticatedLayout";
 
-export default function PrivateLayout({ children }: LayoutProps<"/">) {
+export default async function PrivateLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex">
-      <SideMenu />
-      <main className="w-full mt-8">{children}</main>
-    </div>
+    <Suspense fallback={null}>
+      <AuthenticatedLayout>{children}</AuthenticatedLayout>
+    </Suspense>
   );
 }
