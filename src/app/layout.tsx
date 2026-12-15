@@ -17,14 +17,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="ja"
-      className={`${notoSansJP.variable} h-full antialiased`}
-    >
+    <html lang="ja" className={`${notoSansJP.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <NextAuthProvider>
           <Header />
-          {children}
+          <main className="w-full">{children}</main>
         </NextAuthProvider>
       </body>
     </html>

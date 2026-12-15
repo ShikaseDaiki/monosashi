@@ -1,10 +1,9 @@
 import { Suspense } from "react";
-import DomainBoard from "./components/DomainBoard";
+import DomainBoard from "../../components/DomainBoard";
 
-export default async function Home() {
+export default function MainPage() {
   return (
-    <div>
-      <main>メインページ</main>
+    <div className="">
       <Suspense fallback={<div>Loading...</div>}>
         <DomainBoard />
       </Suspense>
