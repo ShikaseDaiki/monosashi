@@ -1,7 +1,7 @@
-"use client"
-import { signOut, useSession } from 'next-auth/react';
-import Image from 'next/image';
-import Link from 'next/link';
+"use client";
+import { signOut, useSession } from "next-auth/react";
+import Image from "next/image";
+import Link from "next/link";
 
 export const Header = () => {
   const { data: session } = useSession();
@@ -13,30 +13,24 @@ export const Header = () => {
           Monosashi
         </Link>
         <div className="flex items-center gap-1">
-          { user ?
+          {user ? (
             <>
-              <Link
-                href="/"
-                className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-              >
-                ホーム
-              </Link>
-              <button 
+              <button
                 onClick={() => signOut({ callbackUrl: "/login" })}
                 className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-                >
+              >
                 ログアウト
-              </button> 
+              </button>
               <Link href={`/profile`}>
                 <Image
                   width={50}
                   height={50}
                   alt="profile_icon"
                   src={user?.image || "/default_icon.png"}
-                  />
+                />
               </Link>
-              </> 
-            :
+            </>
+          ) : (
             <>
               <Link
                 href="/login"
@@ -45,10 +39,9 @@ export const Header = () => {
                 ログイン
               </Link>
             </>
-            }
-          
+          )}
         </div>
       </nav>
     </header>
-  )
-}
+  );
+};
