@@ -3,26 +3,11 @@ import { Noto_Sans_JP } from "next/font/google";
 import "../globals.css";
 import SideMenu from "../components/SideMenu";
 
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
-export const metadata: Metadata = {
-  title: "monosashi",
-  description: "monosashi",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function PrivateLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className={`${notoSansJP.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <div className="flex">
-          <SideMenu />
-          <main className="w-full mt-8">{children}</main>
-        </div>
-      </body>
-    </html>
+    <div className="flex">
+      <SideMenu />
+      <main className="w-full mt-8">{children}</main>
+    </div>
   );
 }
