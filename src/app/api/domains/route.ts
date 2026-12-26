@@ -12,6 +12,10 @@ export async function GET(request: Request) {
             userId: userId,
             deletedAt: null,
           },
+          include: {
+            room: true,
+            itemCategory: true,
+          },
         },
         verticalAxisOption: true,
         horizontalAxisOption: true,
