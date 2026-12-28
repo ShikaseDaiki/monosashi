@@ -29,9 +29,17 @@ export async function PATCH(request: Request) {
       { status: 400 },
     );
   }
+  const { itemIds } = await request.json();
+  if (!Array.isArray(itemIds) || itemIds.length === 0) {
+    return NextResponse.json(
+      { error: "削除するアイテムが指定されていません" },
+      { status: 400 },
+    );
+  }
   try {
     const result = await prisma.item.updateMany({
       where: {
+        id: { in: itemIds },
         userId,
         deletedAt: null,
         domain: {
