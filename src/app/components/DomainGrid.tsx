@@ -63,7 +63,11 @@ export default function DomainGrid({
   // センサー（どのような入力でドラッグを開始するか）の設定
   // ここではポインター（マウスやタッチ）とキーボード操作を有効にしている
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
