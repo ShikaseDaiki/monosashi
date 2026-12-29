@@ -20,6 +20,7 @@ model WithdrawalReason {
 
 model User {
   id                     String            @id @default(cuid())
+  password               String?
   withdrawalReasonId     String?
   withdrawalReasonDetail String?
   withdrawalAt           DateTime?         @map("withdrawal_at") @db.Timestamp(0)
