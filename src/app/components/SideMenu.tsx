@@ -3,7 +3,6 @@ import Link from "next/link";
 const menuItems = [
   { href: "/main", label: "アイテム一覧" },
   { href: "/items/create", label: "アイテム登録" },
-  { href: "/rooms", label: "部屋一覧" },
   { href: "/trash", label: "ゴミ箱" },
 ];
 
