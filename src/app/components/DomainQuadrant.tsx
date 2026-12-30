@@ -8,9 +8,11 @@ import { FaRegTrashAlt } from "react-icons/fa";
 export default function DomainQuadrant({
   domain,
   setIsOpenDeleteItemsModal,
+  onEditItem,
 }: {
   domain: Domain;
   setIsOpenDeleteItemsModal: (isOpen: boolean) => void;
+  onEditItem: (item: Item) => void;
 }) {
   const { setNodeRef } = useDroppable({
     id: `domain:${domain.id}`,
@@ -51,7 +53,7 @@ export default function DomainQuadrant({
           </div>
           <div className="flex gap-2">
             {domain.items.map((item: Item) => (
-              <Item key={item.id} item={item} />
+              <Item key={item.id} item={item} onEdit={() => onEditItem(item)} />
             ))}
           </div>
         </div>
