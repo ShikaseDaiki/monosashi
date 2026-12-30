@@ -13,6 +13,7 @@ import DomainQuadrant from "./DomainQuadrant";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useMemo, useState } from "react";
 import { DeleteComfirmModal } from "./DeleteComfirmModal";
+import ItemEditModal from "./ItemEditModal";
 
 export default function DomainGrid({
   domains,
@@ -26,6 +27,47 @@ export default function DomainGrid({
     useState<boolean>(false);
   const [roomId, setRoomId] = useState<string>("");
   const [itemCategoryId, setItemCategoryId] = useState<string>("");
+  const [editingItem, setEditingItem] = useState<Item | null>(null);
+
+  const updateItem = async (values: ItemEditValues) => {
+    if (!editingItem) return;
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/items/${editingItem.id}?userId=${userId}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      },
+    );
+    if (!response.ok) {
+      alert("アイテムの更新に失敗しました");
+      return;
+    }
+    const updated: Item = await response.json();
+
+    setDomainList((current) =>
+      current.map((domain) => {
+        const exists = domain.items.some((item) => item.id === updated.id);
+        if (domain.id === updated.domainId) {
+          return {
+            ...domain,
+            items: exists
+              ? domain.items.map((item) =>
+                  item.id === updated.id ? updated : item,
+                )
+              : [...domain.items, updated],
+          };
+        }
+        return exists
+          ? {
+              ...domain,
+              items: domain.items.filter((item) => item.id !== updated.id),
+            }
+          : domain;
+      }),
+    );
+    setEditingItem(null);
+  };
 
   const allItems = domainList.flatMap((domain) => domain.items);
   const roomOptions = Array.from(
@@ -204,9 +246,18 @@ export default function DomainGrid({
               key={domain.id}
               domain={domain}
               setIsOpenDeleteItemsModal={setIsOpenDeleteItemsModal}
+              onEditItem={setEditingItem}
             />
           ))}
         </div>
+        {editingItem && (
+          <ItemEditModal
+            item={editingItem}
+            domains={domainList}
+            onClose={() => setEditingItem(null)}
+            onSave={updateItem}
+          />
+        )}
       </DndContext>
     </div>
   );

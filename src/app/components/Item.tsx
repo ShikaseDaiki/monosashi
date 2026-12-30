@@ -3,7 +3,13 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-export default function Item({ item }: { item: Item }) {
+export default function Item({
+  item,
+  onEdit,
+}: {
+  item: Item;
+  onEdit: () => void;
+}) {
   const {
     attributes,
     listeners,
@@ -22,7 +28,7 @@ export default function Item({ item }: { item: Item }) {
   };
   return (
     <div style={style} ref={setNodeRef} className="">
-      <span {...attributes} {...listeners} key={item.id}>
+      <span {...attributes} {...listeners} key={item.id} onClick={onEdit}>
         {item.name}
       </span>
     </div>
