@@ -1,9 +1,10 @@
 "use client";
 import { useSession } from "next-auth/react";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function ItemCreatePage() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [domains, setDomains] = useState([]);
   const [itemCategories, setItemCategories] = useState([]);
   const [rooms, setRooms] = useState([]);
@@ -54,6 +55,8 @@ export default function ItemCreatePage() {
         },
       );
       if (createItemResponse.ok) {
+        // 入力フォームを初期化
+        formRef.current?.reset();
         router.push("/main");
       }
     } catch (error) {
@@ -63,7 +66,7 @@ export default function ItemCreatePage() {
   return (
     <>
       <div>アイテム作成画面</div>
-      <form onSubmit={createItem}>
+      <form onSubmit={createItem} ref={formRef}>
         <input type="text" name="name" placeholder="アイテム名" required />
         <select name="domain" required defaultValue="">
           <option value="" disabled>
