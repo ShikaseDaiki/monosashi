@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { LoadingIcon } from "./LoadingIcon";
 
 const ItemEditModal = ({
   item,
@@ -52,7 +53,7 @@ const ItemEditModal = ({
       >
         <h2 className="mb-4 text-lg font-bold">アイテムの編集</h2>
         {!itemCategories || !rooms ? (
-          <p>読み込み中...</p>
+          <LoadingIcon />
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-3">
             <input
