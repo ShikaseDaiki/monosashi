@@ -54,10 +54,16 @@ export default function ItemCreatePage() {
           }),
         },
       );
+      const submitter = (e.nativeEvent as SubmitEvent)
+        .submitter as HTMLButtonElement | null;
+      const action = submitter?.value;
+
       if (createItemResponse.ok) {
         // 入力フォームを初期化
         formRef.current?.reset();
-        router.push("/main");
+        if (action === "register") {
+          router.push("/main");
+        }
       }
     } catch (error) {
       alert(error);
@@ -98,7 +104,12 @@ export default function ItemCreatePage() {
             </option>
           ))}
         </select>
-        <button type="submit">登録</button>
+        <button type="submit" name="action" value="register">
+          登録
+        </button>
+        <button type="submit" name="action" value="registerContinue">
+          続けて登録
+        </button>
       </form>
     </>
   );
