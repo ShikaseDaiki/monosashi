@@ -3,13 +3,15 @@ import prisma from "../lib/prisma";
 
 export async function POST(request: Request) {
   try {
-    const { name, userId, domainId, itemCategoryId } = await request.json();
+    const { name, userId, domainId, itemCategoryId, roomId } =
+      await request.json();
     const item = await prisma.item.create({
       data: {
         name: name as string,
         userId: userId as string,
         domainId: domainId as string,
         itemCategoryId: itemCategoryId as string,
+        roomId: roomId as string | null,
       },
     });
     return NextResponse.json(item);
