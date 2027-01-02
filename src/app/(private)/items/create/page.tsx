@@ -70,47 +70,108 @@ export default function ItemCreatePage() {
     }
   };
   return (
-    <>
-      <div>アイテム作成画面</div>
-      <form onSubmit={createItem} ref={formRef}>
-        <input type="text" name="name" placeholder="アイテム名" required />
-        <select name="domain" required defaultValue="">
-          <option value="" disabled>
-            分類を選択してください
-          </option>
-          {domains.map((domain: Domain) => (
-            <option key={domain.id} value={domain.id}>
-              {domain.name}
-            </option>
-          ))}
-        </select>
-        <select name="itemCategory" required defaultValue="">
-          <option value="" disabled>
-            カテゴリーを選択してください
-          </option>
-          {itemCategories.map((itemCategory: ItemCategory) => (
-            <option key={itemCategory.id} value={itemCategory.id}>
-              {itemCategory.name}
-            </option>
-          ))}
-        </select>
-        <select name="room" defaultValue="">
-          <option value="" disabled>
-            部屋を選択してください
-          </option>
-          {rooms.map((room: Room) => (
-            <option key={room.id} value={room.id}>
-              {room.name}
-            </option>
-          ))}
-        </select>
-        <button type="submit" name="action" value="register">
-          登録
-        </button>
-        <button type="submit" name="action" value="registerContinue">
-          続けて登録
-        </button>
-      </form>
-    </>
+    <div className="flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        <div>
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            アイテム登録
+          </h2>
+        </div>
+        <form onSubmit={createItem} ref={formRef} className="space-y-4">
+          <div>
+            <label htmlFor="name" className="block text-sm text-gray-700">
+              アイテム名
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="アイテム名"
+              required
+              className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+            />
+          </div>
+          <div>
+            <label htmlFor="domain" className="block text-sm text-gray-700">
+              分類
+            </label>
+            <select
+              id="domain"
+              name="domain"
+              required
+              defaultValue=""
+              className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+            >
+              <option value="" disabled>
+                分類を選択してください
+              </option>
+              {domains.map((domain: Domain) => (
+                <option key={domain.id} value={domain.id}>
+                  {domain.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label
+              htmlFor="itemCategory"
+              className="block text-sm text-gray-700"
+            >
+              カテゴリー
+            </label>
+            <select
+              id="itemCategory"
+              name="itemCategory"
+              required
+              defaultValue=""
+              className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+            >
+              <option value="" disabled>
+                カテゴリーを選択してください
+              </option>
+              {itemCategories.map((itemCategory: ItemCategory) => (
+                <option key={itemCategory.id} value={itemCategory.id}>
+                  {itemCategory.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="room" className="block text-sm text-gray-700">
+              部屋（任意）
+            </label>
+            <select
+              id="room"
+              name="room"
+              defaultValue=""
+              className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+            >
+              <option value="">部屋を選択してください</option>
+              {rooms.map((room: Room) => (
+                <option key={room.id} value={room.id}>
+                  {room.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="submit"
+            name="action"
+            value="register"
+            className="w-full rounded bg-slate-600 py-2 px-4 font-bold text-white hover:bg-slate-500"
+          >
+            登録
+          </button>
+          <button
+            type="submit"
+            name="action"
+            value="registerContinue"
+            className="w-full rounded bg-gray-900 py-2 px-4 font-bold text-white hover:bg-gray-700"
+          >
+            続けて登録
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
