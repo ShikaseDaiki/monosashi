@@ -9,23 +9,36 @@ export async function DeletedItems() {
     `${process.env.NEXT_PUBLIC_API_URL}/items?userId=${user?.id}`,
   );
   const items = await response.json();
-  console.log(items);
   return (
-    <div>
-      {items.length > 0 ? (
-        items.map((item: Item) => (
-          <div key={item.id} className="flex my-2 gap-2">
-            <div>{item.name}</div>
-            <div>
-              {item.deletedAt
-                ? new Date(item.deletedAt).toLocaleDateString()
-                : ""}
-            </div>
-          </div>
-        ))
-      ) : (
-        <div>削除済みアイテムがありません</div>
-      )}
+    <div className="flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        <div>
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            ゴミ箱
+          </h2>
+        </div>
+        {items.length > 0 ? (
+          <ul className="space-y-4">
+            {items.map((item: Item) => (
+              <li
+                key={item.id}
+                className="flex items-center justify-between gap-4 rounded border border-gray-300 px-3 py-2"
+              >
+                <span className="text-sm text-gray-900">{item.name}</span>
+                <span className="text-sm text-gray-500">
+                  {item.deletedAt
+                    ? new Date(item.deletedAt).toLocaleDateString()
+                    : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-center text-sm text-gray-600">
+            削除済みアイテムがありません
+          </p>
+        )}
+      </div>
     </div>
   );
 }

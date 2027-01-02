@@ -5,7 +5,6 @@ import { Suspense } from "react";
 export default function TrashPage() {
   return (
     <div>
-      <h1 className="p-4">ゴミ箱</h1>
       <Suspense fallback={<LoadingIcon />}>
         <DeletedItems />
       </Suspense>
