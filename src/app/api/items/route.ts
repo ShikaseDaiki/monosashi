@@ -1,6 +1,32 @@
 import { NextResponse } from "next/server";
 import prisma from "../lib/prisma";
 
+// 削除済みアイテム一覧を取得
+export async function GET(request: Request) {
+  const userId = new URL(request.url).searchParams.get("userId");
+  if (!userId) {
+    return NextResponse.json(
+      { error: "ユーザーIDが必要です" },
+      { status: 400 },
+    );
+  }
+  try {
+    const items = await prisma.item.findMany({
+      where: {
+        userId,
+        deletedAt: { not: null },
+      },
+      orderBy: [{ deletedAt: "desc" }, { name: "asc" }],
+    });
+    return NextResponse.json(items);
+  } catch (error) {
+    return NextResponse.json(
+      { error: "データの取得に失敗しました" },
+      { status: 500 },
+    );
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const { name, userId, domainId, itemCategoryId, roomId } =
