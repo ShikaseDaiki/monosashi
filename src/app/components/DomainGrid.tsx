@@ -206,28 +206,53 @@ export default function DomainGrid({
   };
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <div className="mb-4 flex w-4/5 gap-4">
-        <select value={roomId} onChange={(e) => setRoomId(e.target.value)}>
-          <option value="">すべての部屋</option>
-          <option value="none">未設定</option>
-          {roomOptions.map((room) => (
-            <option key={room.id} value={room.id}>
-              {room.name}
-            </option>
-          ))}
-        </select>
-        <select
-          value={itemCategoryId}
-          onChange={(e) => setItemCategoryId(e.target.value)}
-        >
-          <option value="">すべてのカテゴリー</option>
-          {categoryOptions.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
+    <div className="flex w-full max-w-5xl flex-col items-center space-y-8">
+      <div>
+        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          アイテム一覧
+        </h2>
+      </div>
+      <div className="flex w-4/5 gap-4">
+        <div className="flex-1">
+          <label htmlFor="roomFilter" className="block text-sm text-gray-700">
+            部屋
+          </label>
+          <select
+            id="roomFilter"
+            value={roomId}
+            onChange={(e) => setRoomId(e.target.value)}
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+          >
+            <option value="">すべての部屋</option>
+            {roomOptions.map((room) => (
+              <option key={room.id} value={room.id}>
+                {room.name}
+              </option>
+            ))}
+            <option value="none">未設定</option>
+          </select>
+        </div>
+        <div className="flex-1">
+          <label
+            htmlFor="categoryFilter"
+            className="block text-sm text-gray-700"
+          >
+            カテゴリー
+          </label>
+          <select
+            id="categoryFilter"
+            value={itemCategoryId}
+            onChange={(e) => setItemCategoryId(e.target.value)}
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+          >
+            <option value="">すべてのカテゴリー</option>
+            {categoryOptions.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
       <DndContext
         sensors={sensors}
@@ -240,7 +265,7 @@ export default function DomainGrid({
             deleteItems={deleteItems}
           />
         )}
-        <div className="grid grid-cols-2 grid-rows-2 w-4/5">
+        <div className="grid w-4/5 grid-cols-2 grid-rows-2 gap-4">
           {filteredDomains.map((domain: Domain) => (
             <DomainQuadrant
               key={domain.id}

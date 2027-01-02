@@ -11,7 +11,7 @@ export default async function DomainBoard() {
   const domains = await response.json();
 
   return (
-    <div className="flex justify-center">
+    <div className="flex justify-center px-4 py-8 sm:px-6 lg:px-8">
       <DomainGrid domains={domains} userId={user?.id} />
     </div>
   );
