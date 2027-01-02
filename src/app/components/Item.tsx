@@ -27,8 +27,14 @@ export default function Item({
     zIndex: isDragging ? 10 : "auto",
   };
   return (
-    <div style={style} ref={setNodeRef} className="">
-      <span {...attributes} {...listeners} key={item.id} onClick={onEdit}>
+    <div style={style} ref={setNodeRef}>
+      <span
+        {...attributes}
+        {...listeners}
+        key={item.id}
+        onClick={onEdit}
+        className="inline-block cursor-pointer rounded border border-gray-300 px-3 py-2 text-sm text-gray-900"
+      >
         {item.name}
       </span>
     </div>

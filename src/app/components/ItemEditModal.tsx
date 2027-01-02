@@ -71,12 +71,12 @@ const ItemEditModal = ({
               ))}
             </select>
             <select name="roomId" defaultValue={item.room?.id ?? ""}>
-              <option value="">未設定</option>
               {rooms.map((room) => (
                 <option key={room.id} value={room.id}>
                   {room.name}
                 </option>
               ))}
+              <option value="">未設定</option>
             </select>
             <select name="domainId" defaultValue={item.domainId}>
               {domains.map((domain) => (
