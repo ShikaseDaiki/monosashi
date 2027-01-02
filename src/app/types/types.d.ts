@@ -29,6 +29,7 @@ type Item = {
   domainId: string;
   itemCategory: ItemCategory;
   room: Room | null;
+  deletedAt: string | null;
   createdAt: string;
   updatedAt: string;
 };
